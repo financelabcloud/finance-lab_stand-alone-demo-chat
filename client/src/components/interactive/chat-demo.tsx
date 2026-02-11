@@ -1,15 +1,17 @@
 import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Send, Bot, User, Sparkles, TrendingUp, DollarSign, Percent } from "lucide-react";
+import { motion } from "framer-motion";
+import { Send, Terminal, User, TrendingUp, AlertCircle, CheckCircle2, ChevronRight, BarChart3, Activity } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 
 interface Message {
   id: string;
   role: "user" | "assistant";
   content: string;
   timestamp: Date;
+  type?: "text" | "audit" | "update";
 }
 
 const MOCK_DATA = {
@@ -24,8 +26,9 @@ export function ChatDemo() {
     {
       id: "1",
       role: "assistant",
-      content: "Welcome. I'm connected to your Q3 Financial Model. I can run scenarios, update assumptions, or audit formulas. How can I help?",
-      timestamp: new Date()
+      content: "System initialized. Connected to Q3_Financial_Model_v4.xlsx. Ready for audit and scenario commands.",
+      timestamp: new Date(),
+      type: "text"
     }
   ]);
   const [inputValue, setInputValue] = useState("");
@@ -55,184 +58,250 @@ export function ChatDemo() {
     setInputValue("");
     setIsTyping(true);
 
-    // Simulate bot response logic
     setTimeout(() => {
-      let responseContent = "I've processed that request.";
+      let responseContent = "Command processed successfully.";
+      let type: "text" | "audit" | "update" = "text";
       
       if (content.toLowerCase().includes("interest rate") && content.includes("8%")) {
         setModelData(prev => ({ ...prev, interest: "8.0%" }));
-        responseContent = "I've updated the interest rate assumption to 8%. This sensitivity change reduced the projected EBITDA by approximately $140k. Would you like to see the full impact analysis?";
-      } else if (content.toLowerCase().includes("growth")) {
-        responseContent = "I can adjust the growth assumptions. The current base case is 15% YoY. What scenario would you like to run?";
+        responseContent = "Updated assumption: Interest Rate set to 8.0%. \nImpact Analysis: EBITDA delta -$140k. \nRecalculating dependent cells...";
+        type = "update";
+      } else if (content.toLowerCase().includes("audit")) {
+        responseContent = "Audit complete. Found 2 circular references in Sheet 'Debt_Schedule'. 1 hardcoded value in 'Revenue_Build' (Cell C15).";
+        type = "audit";
       } else {
-        responseContent = "I understand. I'm running that scenario through the model now. The updated outputs will be reflected in your dashboard shortly.";
+        responseContent = "Scenario parameters accepted. Running Monte Carlo simulation (1000 iterations)...";
+        type = "text";
       }
 
       const botMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: "assistant",
         content: responseContent,
-        timestamp: new Date()
+        timestamp: new Date(),
+        type
       };
 
       setMessages(prev => [...prev, botMessage]);
       setIsTyping(false);
-    }, 1500);
+    }, 1200);
   };
 
   const suggestions = [
-    "Change interest rate to 8%",
-    "Run a recession scenario",
-    "What is the impact of 20% growth?"
+    "Set interest rate to 8%",
+    "Audit Debt Schedule for errors",
+    "Run downside scenario (-20% rev)"
   ];
 
   return (
-    <div className="grid lg:grid-cols-2 gap-6 h-[600px] w-full max-w-5xl mx-auto">
-      {/* Left: Chat Interface */}
-      <Card className="flex flex-col h-full bg-card/50 backdrop-blur-sm border-white/10 overflow-hidden shadow-2xl">
-        <div className="p-4 border-b border-white/10 flex items-center justify-between bg-white/5">
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-            <span className="text-sm font-medium text-white/80">Model Assistant Active</span>
+    <div className="grid lg:grid-cols-12 gap-0 h-[650px] w-full max-w-6xl mx-auto border border-gray-200 shadow-xl bg-white rounded-sm overflow-hidden">
+      
+      {/* Left: Chat / Command Interface */}
+      <div className="lg:col-span-7 flex flex-col h-full bg-white relative z-10">
+        <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-white">
+          <div className="flex items-center gap-3">
+            <div className="w-2 h-2 rounded-full bg-emerald-500" />
+            <div>
+              <span className="text-sm font-semibold text-gray-900 block">Command Center</span>
+              <span className="text-xs text-gray-500 font-mono">Connected: Project_Alpha_DCF.xlsx</span>
+            </div>
           </div>
-          <span className="text-xs text-muted-foreground font-mono">v2.4.0</span>
+          <div className="flex items-center gap-2">
+            <span className="px-2 py-1 bg-gray-50 border border-gray-100 rounded text-[10px] font-mono text-gray-500 uppercase tracking-wider">Secure Connection</span>
+          </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4 space-y-4">
+        <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-gray-50/50">
           {messages.map((msg) => (
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 5 }}
               animate={{ opacity: 1, y: 0 }}
               key={msg.id}
-              className={`flex gap-3 ${msg.role === "user" ? "flex-row-reverse" : ""}`}
+              className={`flex gap-4 ${msg.role === "user" ? "flex-row-reverse" : ""}`}
             >
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                msg.role === "user" ? "bg-primary/20 text-primary" : "bg-white/10 text-white"
+              <div className={`w-8 h-8 rounded-sm flex items-center justify-center shrink-0 border shadow-sm ${
+                msg.role === "user" ? "bg-white border-gray-200 text-gray-700" : "bg-primary text-white border-primary"
               }`}>
-                {msg.role === "user" ? <User size={14} /> : <Bot size={14} />}
+                {msg.role === "user" ? <User size={14} /> : <Terminal size={14} />}
               </div>
-              <div className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
-                msg.role === "user" 
-                  ? "bg-primary text-primary-foreground" 
-                  : "bg-white/5 border border-white/10 text-slate-200"
-              }`}>
-                {msg.content}
+              
+              <div className={`max-w-[85%] ${msg.role === "user" ? "items-end flex flex-col" : ""}`}>
+                <div className={`rounded-sm px-5 py-3 text-sm leading-relaxed border shadow-sm ${
+                  msg.role === "user" 
+                    ? "bg-white border-gray-200 text-gray-800" 
+                    : "bg-white border-gray-200 text-gray-800"
+                }`}>
+                  {msg.content.split('\n').map((line, i) => (
+                    <p key={i} className={i > 0 ? "mt-1" : ""}>{line}</p>
+                  ))}
+                  
+                  {msg.type === "audit" && (
+                    <div className="mt-3 pt-3 border-t border-gray-100 flex flex-col gap-2">
+                       <div className="flex items-center gap-2 text-amber-600 text-xs font-medium bg-amber-50 p-2 rounded-sm border border-amber-100">
+                         <AlertCircle size={12} />
+                         <span>Circular Reference Detected: Sheet 'Debt_Schedule'</span>
+                       </div>
+                       <div className="flex items-center gap-2 text-red-600 text-xs font-medium bg-red-50 p-2 rounded-sm border border-red-100">
+                         <AlertCircle size={12} />
+                         <span>Hardcoded Value: Cell C15</span>
+                       </div>
+                    </div>
+                  )}
+
+                  {msg.type === "update" && (
+                    <div className="mt-3 flex items-center gap-2 text-emerald-600 text-xs font-medium bg-emerald-50 p-2 rounded-sm border border-emerald-100">
+                       <CheckCircle2 size={12} />
+                       <span>Model Updated Successfully</span>
+                    </div>
+                  )}
+                </div>
+                <span className="text-[10px] text-gray-400 mt-1 block px-1">
+                  {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                </span>
               </div>
             </motion.div>
           ))}
           
           {isTyping && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-3">
-              <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-                <Bot size={14} className="text-white" />
+            <div className="flex gap-4">
+              <div className="w-8 h-8 rounded-sm bg-primary flex items-center justify-center shrink-0">
+                <Terminal size={14} className="text-white" />
               </div>
-              <div className="bg-white/5 border border-white/10 rounded-2xl px-4 py-3 flex gap-1 items-center">
-                <span className="w-1.5 h-1.5 bg-white/40 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
-                <span className="w-1.5 h-1.5 bg-white/40 rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
-                <span className="w-1.5 h-1.5 bg-white/40 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
+              <div className="bg-white border border-gray-200 rounded-sm px-4 py-3 flex gap-1 items-center shadow-sm">
+                <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-pulse" />
+                <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-pulse delay-100" />
+                <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-pulse delay-200" />
               </div>
-            </motion.div>
+            </div>
           )}
           <div ref={messagesEndRef} />
         </div>
 
-        <div className="p-4 bg-white/5 border-t border-white/10 space-y-4">
-          <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
+        <div className="p-4 bg-white border-t border-gray-100">
+          <div className="flex gap-2 overflow-x-auto pb-3 mb-2 scrollbar-none">
             {suggestions.map((suggestion) => (
               <button
                 key={suggestion}
                 onClick={() => handleSendMessage(suggestion)}
-                className="text-xs whitespace-nowrap px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition-colors"
+                className="text-xs font-medium whitespace-nowrap px-3 py-1.5 rounded-sm bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-600 transition-all flex items-center gap-1.5"
               >
+                <ChevronRight size={10} className="text-primary" />
                 {suggestion}
               </button>
             ))}
           </div>
           <form 
             onSubmit={(e) => { e.preventDefault(); handleSendMessage(inputValue); }}
-            className="flex gap-2 relative"
+            className="flex gap-3 relative"
           >
             <Input
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              placeholder="Ask your model to run a scenario..."
-              className="bg-black/20 border-white/10 text-white placeholder:text-slate-500 pr-10 focus-visible:ring-primary/50"
+              placeholder="Enter command or query..."
+              className="bg-white border-gray-200 text-gray-900 placeholder:text-gray-400 focus-visible:ring-gray-200 focus-visible:border-primary shadow-sm h-11"
             />
             <Button 
               type="submit" 
               size="icon" 
-              className="absolute right-1 top-1 h-8 w-8 bg-primary text-primary-foreground hover:bg-primary/90"
+              className="h-11 w-11 bg-primary text-white hover:bg-primary/90 rounded-sm shrink-0"
               disabled={!inputValue.trim() || isTyping}
             >
-              <Send size={14} />
+              <Send size={16} />
             </Button>
           </form>
         </div>
-      </Card>
+      </div>
 
       {/* Right: Live Model Data Visualization */}
-      <div className="hidden lg:flex flex-col gap-4">
-        <Card className="flex-1 bg-white/5 border-white/10 p-6 backdrop-blur-sm relative overflow-hidden group">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-          
-          <div className="flex items-center justify-between mb-8">
-            <h3 className="font-heading text-lg font-medium text-white flex items-center gap-2">
-              <TrendingUp className="text-primary" size={20} />
-              Key Assumptions
-            </h3>
-            <span className="text-xs font-mono text-green-400 bg-green-400/10 px-2 py-1 rounded">Live Connected</span>
-          </div>
+      <div className="lg:col-span-5 bg-gray-50 border-l border-gray-200 flex flex-col relative overflow-hidden">
+        {/* Decorative Grid Background */}
+        <div className="absolute inset-0 z-0 opacity-[0.03]" 
+          style={{ backgroundImage: "linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)", backgroundSize: "20px 20px" }}
+        />
 
-          <div className="grid grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl bg-black/20 border border-white/5">
-              <p className="text-xs text-muted-foreground mb-1 flex items-center gap-1">
-                <DollarSign size={12} /> Revenue Base
-              </p>
-              <p className="text-2xl font-mono text-white">{modelData.revenue}</p>
+        <div className="p-6 border-b border-gray-200 bg-white/50 backdrop-blur-sm z-10 flex items-center justify-between">
+          <h3 className="font-heading font-semibold text-gray-900 flex items-center gap-2">
+            <Activity size={16} className="text-primary" />
+            Live Model State
+          </h3>
+          <div className="flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span className="text-[10px] font-mono text-gray-500 uppercase">Sync Active</span>
+          </div>
+        </div>
+
+        <div className="p-6 space-y-6 relative z-10">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between text-xs text-gray-500 uppercase tracking-wider font-semibold mb-2">
+              <span>Operating Assumptions</span>
+              <span>2024E</span>
             </div>
-            <div className="p-4 rounded-xl bg-black/20 border border-white/5">
-              <p className="text-xs text-muted-foreground mb-1 flex items-center gap-1">
-                <Percent size={12} /> Growth Rate
-              </p>
-              <p className="text-2xl font-mono text-white">{modelData.growth}</p>
+            
+            <div className="bg-white border border-gray-200 rounded-sm p-4 shadow-sm flex items-center justify-between group hover:border-primary/30 transition-colors">
+              <div>
+                <span className="text-sm font-medium text-gray-600">Total Revenue</span>
+                <div className="flex items-center gap-1 mt-1">
+                   <BarChart3 size={12} className="text-gray-400" />
+                   <span className="text-xs text-gray-400">Base Case</span>
+                </div>
+              </div>
+              <span className="text-xl font-mono font-medium text-gray-900 tracking-tight">${modelData.revenue}</span>
             </div>
-            <div className="p-4 rounded-xl bg-black/20 border border-white/5 relative overflow-hidden">
+
+            <div className="bg-white border border-gray-200 rounded-sm p-4 shadow-sm flex items-center justify-between group hover:border-primary/30 transition-colors">
+              <div>
+                <span className="text-sm font-medium text-gray-600">Revenue Growth</span>
+                <div className="flex items-center gap-1 mt-1">
+                   <TrendingUp size={12} className="text-gray-400" />
+                   <span className="text-xs text-gray-400">YoY</span>
+                </div>
+              </div>
+              <span className="text-xl font-mono font-medium text-gray-900 tracking-tight">{modelData.growth}</span>
+            </div>
+
+            <div className="bg-white border-2 border-primary/10 rounded-sm p-4 shadow-sm flex items-center justify-between relative overflow-hidden transition-all duration-500">
                <motion.div 
                  key={modelData.interest}
-                 initial={{ backgroundColor: "rgba(45, 212, 191, 0.2)" }}
-                 animate={{ backgroundColor: "transparent" }}
-                 transition={{ duration: 1 }}
-                 className="absolute inset-0 pointer-events-none"
+                 initial={{ opacity: 0 }}
+                 animate={{ opacity: [0, 0.1, 0] }}
+                 transition={{ duration: 1.5 }}
+                 className="absolute inset-0 bg-primary pointer-events-none"
                />
-              <p className="text-xs text-muted-foreground mb-1 flex items-center gap-1">
-                <Percent size={12} /> Interest Rate
-              </p>
-              <p className="text-2xl font-mono text-primary font-bold">{modelData.interest}</p>
+              <div>
+                <span className="text-sm font-medium text-gray-600">Interest Rate</span>
+                <div className="flex items-center gap-1 mt-1">
+                   <span className="text-xs text-emerald-600 font-medium bg-emerald-50 px-1.5 py-0.5 rounded">Input</span>
+                </div>
+              </div>
+              <span className="text-xl font-mono font-bold text-primary tracking-tight">{modelData.interest}</span>
             </div>
-            <div className="p-4 rounded-xl bg-black/20 border border-white/5">
-              <p className="text-xs text-muted-foreground mb-1 flex items-center gap-1">
-                <DollarSign size={12} /> EBITDA
-              </p>
-              <p className="text-2xl font-mono text-white">{modelData.ebitda}</p>
+
+            <div className="bg-white border border-gray-200 rounded-sm p-4 shadow-sm flex items-center justify-between group hover:border-primary/30 transition-colors">
+              <div>
+                <span className="text-sm font-medium text-gray-600">Projected EBITDA</span>
+                <div className="flex items-center gap-1 mt-1">
+                   <span className="text-xs text-gray-400">Margin: 25.6%</span>
+                </div>
+              </div>
+              <span className="text-xl font-mono font-medium text-gray-900 tracking-tight">${modelData.ebitda}</span>
             </div>
           </div>
 
-          <div className="mt-8 pt-8 border-t border-white/10">
-            <h4 className="text-sm font-medium text-white mb-4 flex items-center gap-2">
-              <Sparkles size={14} className="text-purple-400" />
-              AI Sensitivity Analysis
-            </h4>
-            <div className="space-y-3">
-              <div className="h-2 bg-white/10 rounded-full overflow-hidden">
-                <div className="h-full bg-primary w-[75%]" />
+          <Separator />
+
+          <div>
+            <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider mb-3">Sensitivity Output</h4>
+            <div className="bg-white border border-gray-200 rounded-sm p-3">
+              <div className="flex justify-between items-end mb-2">
+                 <span className="text-xs text-gray-500">EBITDA Impact</span>
+                 <span className="text-xs font-mono font-medium text-red-600">- $140,000</span>
               </div>
-              <div className="flex justify-between text-xs text-muted-foreground font-mono">
-                <span>Base Case</span>
-                <span>Optimistic</span>
+              <div className="h-1.5 w-full bg-gray-100 rounded-full overflow-hidden">
+                <div className="h-full bg-primary w-[92%]" />
               </div>
             </div>
           </div>
-        </Card>
+        </div>
       </div>
     </div>
   );

@@ -1,63 +1,70 @@
-import { Zap, MessageSquareCode, ShieldCheck, Database, LineChart, Globe } from "lucide-react";
+import { Zap, MessageSquare, Lock, Database, FileSpreadsheet, GitBranch } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
 const features = [
   {
-    icon: <MessageSquareCode className="w-6 h-6 text-primary" />,
-    title: "Natural Language Interface",
-    description: "Interact with Excel and web-based models using plain English. No need to navigate complex tab structures."
+    icon: <MessageSquare className="w-5 h-5 text-primary" />,
+    title: "Semantic Interface",
+    description: "Navigate complex tab structures using natural language commands. Designed for analysts, not chatbots."
   },
   {
-    icon: <Zap className="w-6 h-6 text-purple-400" />,
-    title: "Instant Scenario Analysis",
-    description: "Run sensitivity tables and stress tests in seconds. 'What happens if inflation hits 5%?'"
+    icon: <GitBranch className="w-5 h-5 text-primary" />,
+    title: "Scenario Branching",
+    description: "Instantly spin up parallel scenario versions without corrupting your base case model file."
   },
   {
-    icon: <Database className="w-6 h-6 text-blue-400" />,
-    title: "Real-time Data Integration",
-    description: "Connect your models to live market data feeds. Ensure your assumptions are always up to date."
+    icon: <Database className="w-5 h-5 text-primary" />,
+    title: "Live Data Feeds",
+    description: "Inject real-time market data directly into model assumptions cells via secure API connectors."
   },
   {
-    icon: <ShieldCheck className="w-6 h-6 text-green-400" />,
-    title: "Enterprise Grade Security",
-    description: "Bank-level encryption and role-based access control. Your proprietary models never leave your secure environment."
+    icon: <Lock className="w-5 h-5 text-primary" />,
+    title: "Bank-Grade Security",
+    description: "SOC 2 Type II compliant. End-to-end encryption for proprietary models. On-premise deployment available."
   },
   {
-    icon: <LineChart className="w-6 h-6 text-orange-400" />,
-    title: "Automated Reporting",
-    description: "Generate investor decks and memos instantly based on model outputs."
+    icon: <FileSpreadsheet className="w-5 h-5 text-primary" />,
+    title: "Native Excel Sync",
+    description: "Bi-directional synchronization. Changes in the chat reflect instantly in your .xlsx file, and vice versa."
   },
   {
-    icon: <Globe className="w-6 h-6 text-cyan-400" />,
-    title: "Universal Compatibility",
-    description: "Works with Excel, Google Sheets, and custom Python financial stacks."
+    icon: <Zap className="w-5 h-5 text-primary" />,
+    title: "Instant Sensitivity",
+    description: "Run multi-variable sensitivity tables in seconds. Visualize impact on IRR and MOIC immediately."
   }
 ];
 
 export function Features() {
   return (
-    <section id="features" className="py-24 bg-background relative overflow-hidden">
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-white mb-4">
-            Precision Automation for <br />
-            <span className="text-primary">Finance Professionals</span>
-          </h2>
-          <p className="text-muted-foreground text-lg">
-            Stop wasting time on manual input updates. Focus on analysis and strategy.
-          </p>
+    <section id="services" className="py-32 bg-white relative">
+      <div className="container mx-auto px-6">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+          <div className="max-w-2xl">
+            <span className="text-primary font-bold tracking-widest text-xs uppercase mb-4 block">Core Capabilities</span>
+            <h2 className="text-4xl font-heading font-medium text-gray-900 mb-6">
+              Engineered for the <br/>
+              <span className="text-gray-400">institutional workflow.</span>
+            </h2>
+            <p className="text-gray-600 text-lg leading-relaxed">
+              Finance Lab isn't just a chatbot. It's an intelligent layer on top of your existing financial infrastructure, designed to eliminate manual data entry error and accelerate decision velocity.
+            </p>
+          </div>
+          <a href="#" className="text-primary font-medium hover:underline decoration-primary/30 underline-offset-4 flex items-center gap-2 group">
+            Explore Full Documentation 
+            <span className="group-hover:translate-x-1 transition-transform">→</span>
+          </a>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {features.map((feature, index) => (
-            <Card key={index} className="p-6 bg-white/5 border-white/10 hover:bg-white/10 transition-colors backdrop-blur-sm group">
-              <div className="w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <Card key={index} className="p-8 bg-gray-50/50 border border-gray-100 hover:border-gray-200 hover:bg-white hover:shadow-pro transition-all duration-300 rounded-sm group">
+              <div className="w-10 h-10 rounded-sm bg-white border border-gray-200 flex items-center justify-center mb-6 text-gray-900 group-hover:border-primary/20 group-hover:text-primary transition-colors shadow-sm">
                 {feature.icon}
               </div>
-              <h3 className="text-xl font-heading font-semibold text-white mb-2">
+              <h3 className="text-xl font-heading font-medium text-gray-900 mb-3 group-hover:text-primary transition-colors">
                 {feature.title}
               </h3>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-gray-600 leading-relaxed text-sm">
                 {feature.description}
               </p>
             </Card>
