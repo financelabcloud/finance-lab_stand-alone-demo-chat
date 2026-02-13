@@ -26,23 +26,14 @@ export function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <div
-                className="inline-flex items-center gap-2 px-3 py-1 paper ink-border border rounded-full mb-7"
-                data-testid="badge-version"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[hsl(334_70%_70%)]" />
-                <span className="text-xs font-semibold text-foreground/80 tracking-[0.14em] uppercase">
-                  Finance Lab v2.0 Enterprise
-                </span>
-              </div>
 
               <h1
                 className="text-5xl md:text-6xl font-heading font-bold tracking-tight text-foreground mb-6 leading-[1.05]"
                 data-testid="text-hero-title"
               >
-                Precision automation for{" "}
+                Chat with your{" "}
                 <span className="relative inline-block">
-                  <span className="relative z-10">complex models</span>
+                  <span className="relative z-10">financial models</span>
                   <span className="absolute -inset-x-2 -bottom-1 h-3 bg-[hsl(44_88%_88%)] -z-0 rounded-full" />
                 </span>
                 .
@@ -64,24 +55,8 @@ export function Hero() {
                 >
                   Request Platform Demo
                 </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="h-12 px-7 text-base rounded-full bg-transparent ink-border border text-foreground hover:bg-background/40"
-                  data-testid="button-whitepaper"
-                >
-                  Read Whitepaper
-                </Button>
               </div>
 
-              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-foreground/60">
-                <span className="text-xs font-bold tracking-[0.22em]" data-testid="text-trusted-by">
-                  TRUSTED BY
-                </span>
-                <span className="text-sm font-heading font-bold">NEXUS CAPITAL</span>
-                <span className="text-sm font-heading font-bold">ALPHA QUANT</span>
-                <span className="text-sm font-heading font-bold">GLOBAL S.A.</span>
-              </div>
             </motion.div>
           </div>
 
