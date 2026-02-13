@@ -16,9 +16,6 @@ export function Navbar() {
             <span className="font-heading font-bold text-xl tracking-tight text-primary leading-none">
               Finance Lab
             </span>
-            <span className="text-[10px] text-muted-foreground uppercase tracking-[0.22em] font-semibold">
-              Automation Services
-            </span>
           </div>
         </Link>
 
