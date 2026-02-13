@@ -1,3 +1,5 @@
+import { FaYoutube, FaLinkedinIn, FaInstagram, FaTiktok } from "react-icons/fa";
+
 export function Footer() {
   return (
     <footer className="pt-16 pb-10">
@@ -16,9 +18,40 @@ export function Footer() {
                   Finance Lab
                 </span>
               </div>
-              <p className="text-sm text-foreground/70 leading-relaxed" data-testid="text-footer-tagline">
+              <p className="text-sm text-foreground/70 leading-relaxed mb-6" data-testid="text-footer-tagline">
                 Empowering financial teams with intelligent automation and conversational interfaces.
               </p>
+              
+              <div className="flex items-center gap-3">
+                <a 
+                  href="#" 
+                  className="w-8 h-8 rounded-lg bg-background/50 ink-border border flex items-center justify-center text-foreground/70 hover:text-[#FF0000] hover:bg-white transition-all hover:-translate-y-0.5"
+                  aria-label="YouTube"
+                >
+                  <FaYoutube size={16} />
+                </a>
+                <a 
+                  href="#" 
+                  className="w-8 h-8 rounded-lg bg-background/50 ink-border border flex items-center justify-center text-foreground/70 hover:text-[#0077B5] hover:bg-white transition-all hover:-translate-y-0.5"
+                  aria-label="LinkedIn"
+                >
+                  <FaLinkedinIn size={16} />
+                </a>
+                <a 
+                  href="#" 
+                  className="w-8 h-8 rounded-lg bg-background/50 ink-border border flex items-center justify-center text-foreground/70 hover:text-[#E4405F] hover:bg-white transition-all hover:-translate-y-0.5"
+                  aria-label="Instagram"
+                >
+                  <FaInstagram size={16} />
+                </a>
+                <a 
+                  href="#" 
+                  className="w-8 h-8 rounded-lg bg-background/50 ink-border border flex items-center justify-center text-foreground/70 hover:text-[#000000] hover:bg-white transition-all hover:-translate-y-0.5"
+                  aria-label="TikTok"
+                >
+                  <FaTiktok size={14} />
+                </a>
+              </div>
             </div>
 
             <div>
