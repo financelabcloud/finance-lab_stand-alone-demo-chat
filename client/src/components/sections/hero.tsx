@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ChatDemo } from "@/components/interactive/chat-demo";
-import inspo from "@assets/style_1771013840736.jpg";
+import inspo from "@assets/inspiration_1771014183595.jpg";
 
 export function Hero() {
   return (
