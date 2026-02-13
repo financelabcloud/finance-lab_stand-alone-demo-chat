@@ -1,72 +1,102 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ChatDemo } from "@/components/interactive/chat-demo";
-import heroBg from "@/assets/finance-bg-pro.png";
+import inspo from "@assets/style_1771013840736.jpg";
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen pt-32 pb-20 overflow-hidden flex flex-col justify-center bg-gray-50/30">
-      {/* Professional Architectural Background */}
-      <div className="absolute inset-0 z-0">
-        <img 
-          src={heroBg} 
-          alt="Financial Infrastructure" 
-          className="w-full h-full object-cover opacity-[0.08]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/0 via-white/50 to-white" />
+    <section className="relative min-h-screen pt-32 pb-20 overflow-hidden flex flex-col justify-center">
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 opacity-[0.10] mix-blend-multiply">
+          <img
+            src={inspo}
+            alt="Pastel line art inspiration"
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="absolute inset-0 scribble" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/65 to-background" />
       </div>
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="flex flex-col lg:flex-row gap-16 items-center">
-          
+      <div className="container mx-auto px-6 relative">
+        <div className="flex flex-col lg:flex-row gap-14 items-center">
           <div className="lg:w-[45%] text-left">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/5 border border-primary/10 rounded-full mb-8">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                <span className="text-xs font-bold text-primary tracking-wide uppercase">Finance Lab v2.0 Enterprise</span>
+              <div
+                className="inline-flex items-center gap-2 px-3 py-1 paper ink-border border rounded-full mb-7"
+                data-testid="badge-version"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[hsl(334_70%_70%)]" />
+                <span className="text-xs font-semibold text-foreground/80 tracking-[0.14em] uppercase">
+                  Finance Lab v2.0 Enterprise
+                </span>
               </div>
-              
-              <h1 className="text-5xl md:text-6xl font-heading font-medium tracking-tight text-gray-900 mb-6 leading-[1.1]">
-                Precision automation for <span className="text-primary border-b-4 border-primary/10">complex models</span>.
+
+              <h1
+                className="text-5xl md:text-6xl font-heading font-bold tracking-tight text-foreground mb-6 leading-[1.05]"
+                data-testid="text-hero-title"
+              >
+                Precision automation for{" "}
+                <span className="relative inline-block">
+                  <span className="relative z-10">complex models</span>
+                  <span className="absolute -inset-x-2 -bottom-1 h-3 bg-[hsl(44_88%_88%)] -z-0 rounded-full" />
+                </span>
+                .
               </h1>
-              
-              <p className="text-lg md:text-xl text-gray-600 mb-10 leading-relaxed max-w-xl text-balance">
-                Replace manual inputs with natural language. Finance Lab provides an audit-ready, secure conversational layer for your institutional financial models.
+
+              <p
+                className="text-lg md:text-xl text-foreground/70 mb-9 leading-relaxed max-w-xl text-balance"
+                data-testid="text-hero-subtitle"
+              >
+                Replace manual inputs with natural language. Finance Lab provides an audit-ready, secure conversational
+                layer for your institutional financial models.
               </p>
-              
-              <div className="flex items-center gap-4">
-                <Button size="lg" className="h-14 px-8 text-base bg-primary text-white hover:bg-primary/90 font-medium rounded-sm shadow-pro transition-all">
+
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
+                <Button
+                  size="lg"
+                  className="h-12 px-7 text-base rounded-full paper ink-border border bg-[hsl(44_78%_84%)] text-primary hover:bg-[hsl(44_78%_84%/0.92)]"
+                  data-testid="button-request-demo"
+                >
                   Request Platform Demo
                 </Button>
-                <Button size="lg" variant="outline" className="h-14 px-8 text-base border-gray-200 text-gray-700 hover:bg-gray-50 rounded-sm hover:text-primary">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="h-12 px-7 text-base rounded-full bg-transparent ink-border border text-foreground hover:bg-background/40"
+                  data-testid="button-whitepaper"
+                >
                   Read Whitepaper
                 </Button>
               </div>
-              
-              <div className="mt-12 flex items-center gap-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
-                <span className="text-sm font-bold text-gray-400">TRUSTED BY</span>
-                {/* Simple text logos for professional feel */}
-                <span className="text-sm font-heading font-bold text-gray-500">NEXUS CAPITAL</span>
-                <span className="text-sm font-heading font-bold text-gray-500">ALPHA QUANT</span>
-                <span className="text-sm font-heading font-bold text-gray-500">GLOBAL S.A.</span>
+
+              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-foreground/60">
+                <span className="text-xs font-bold tracking-[0.22em]" data-testid="text-trusted-by">
+                  TRUSTED BY
+                </span>
+                <span className="text-sm font-heading font-bold">NEXUS CAPITAL</span>
+                <span className="text-sm font-heading font-bold">ALPHA QUANT</span>
+                <span className="text-sm font-heading font-bold">GLOBAL S.A.</span>
               </div>
             </motion.div>
           </div>
 
           <div className="lg:w-[55%] w-full">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              transition={{ duration: 0.7, delay: 0.15 }}
+              className="line-art"
             >
-              <ChatDemo />
+              <div className="paper ink-border border rounded-[28px] p-3 sm:p-4">
+                <ChatDemo />
+              </div>
             </motion.div>
           </div>
-          
         </div>
       </div>
     </section>

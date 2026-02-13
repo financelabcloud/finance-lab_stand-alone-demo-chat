@@ -33,42 +33,83 @@
   --font-heading: 'Libre Baskerville', serif;
 }
 
-/* INSTITUTIONAL PROFESSIONAL THEME */
+/* PASTEL LINE-ART THEME */
 :root {
-  /* Clean White Background */
-  --background: 0 0% 100%;
-  --foreground: 220 10% 10%; /* Nearly Black */
+  --background: 92 38% 95%; /* soft mint paper */
+  --foreground: 230 18% 16%;
 
-  /* Subtle Gray Cards */
-  --card: 0 0% 100%;
-  --card-foreground: 220 10% 10%;
+  --card: 88 40% 97%;
+  --card-foreground: 230 18% 16%;
 
-  --popover: 0 0% 100%;
-  --popover-foreground: 220 10% 10%;
+  --popover: 88 40% 97%;
+  --popover-foreground: 230 18% 16%;
 
-  /* Executive Blue - Trusted, Corporate */
-  --primary: 220 35% 25%; /* Deep Navy */
-  --primary-foreground: 0 0% 100%;
+  /* Ink + Pastel accent */
+  --primary: 230 22% 18%; /* ink */
+  --primary-foreground: 92 38% 95%;
 
-  /* Subtle Warm Gray */
-  --secondary: 220 10% 96%;
-  --secondary-foreground: 220 35% 25%;
+  --secondary: 96 34% 90%;
+  --secondary-foreground: 230 22% 18%;
 
-  --muted: 220 10% 96%;
-  --muted-foreground: 220 10% 45%;
+  --muted: 96 28% 92%;
+  --muted-foreground: 230 10% 38%;
 
-  /* Sophisticated Gold/Beige Accent */
-  --accent: 35 30% 90%; 
-  --accent-foreground: 220 35% 25%;
+  --accent: 44 78% 84%; /* butter */
+  --accent-foreground: 230 22% 18%;
 
-  --destructive: 0 84% 60%;
+  --destructive: 0 72% 56%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 220 15% 90%;
-  --input: 220 15% 90%;
-  --ring: 220 35% 25%;
+  --border: 230 16% 22% / 0.18; /* ink line */
+  --input: 230 16% 22% / 0.18;
+  --ring: 230 22% 18%;
 
-  --radius: 0.25rem; /* Sharper corners */
+  --radius: 1.0rem;
+}
+
+@layer base {
+  body {
+    background:
+      radial-gradient(800px 400px at 15% 10%, hsl(44 88% 88% / 0.55), transparent 60%),
+      radial-gradient(700px 420px at 85% 20%, hsl(334 70% 86% / 0.50), transparent 58%),
+      radial-gradient(900px 520px at 55% 90%, hsl(196 70% 85% / 0.50), transparent 60%),
+      hsl(var(--background));
+  }
+}
+
+@layer utilities {
+  .ink-border {
+    border-color: hsl(var(--border));
+  }
+
+  .paper {
+    background-color: hsl(var(--card));
+    box-shadow:
+      0 1px 0 0 hsl(230 22% 18% / 0.14),
+      0 12px 30px hsl(230 18% 16% / 0.10);
+  }
+
+  .line-art {
+    position: relative;
+  }
+
+  .line-art::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border-radius: calc(var(--radius) + 14px);
+    background:
+      linear-gradient(135deg, hsl(44 88% 88% / 0.6), transparent 60%),
+      linear-gradient(225deg, hsl(196 70% 85% / 0.55), transparent 55%);
+    filter: saturate(1.05);
+    z-index: -1;
+  }
+
+  .scribble {
+    background-image:
+      radial-gradient(circle at 1px 1px, hsl(230 22% 18% / 0.05) 1px, transparent 1px);
+    background-size: 8px 8px;
+  }
 }
 
 @layer base {

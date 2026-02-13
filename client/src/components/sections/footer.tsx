@@ -1,57 +1,110 @@
 export function Footer() {
   return (
-    <footer className="bg-black/20 border-t border-white/10 py-12">
+    <footer className="pt-16 pb-10">
       <div className="container mx-auto px-6">
-        <div className="grid md:grid-cols-4 gap-12 mb-12">
-          <div className="col-span-1 md:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-6 h-6 rounded bg-primary flex items-center justify-center">
-                <span className="font-heading font-bold text-background text-sm">F</span>
+        <div className="paper ink-border border rounded-[28px] p-8 sm:p-10">
+          <div className="grid md:grid-cols-4 gap-10 mb-10">
+            <div className="col-span-1 md:col-span-1">
+              <div className="flex items-center gap-3 mb-4">
+                <div
+                  className="w-9 h-9 rounded-[14px] bg-[hsl(44_78%_84%)] ink-border border flex items-center justify-center"
+                  data-testid="img-footer-mark"
+                >
+                  <span className="font-heading font-bold text-primary text-base">F</span>
+                </div>
+                <span className="font-heading font-bold text-lg text-foreground" data-testid="text-footer-brand">
+                  Finance Lab
+                </span>
               </div>
-              <span className="font-heading font-bold text-lg text-white">
-                Finance Lab
-              </span>
+              <p className="text-sm text-foreground/70 leading-relaxed" data-testid="text-footer-tagline">
+                Empowering financial teams with intelligent automation and conversational interfaces.
+              </p>
             </div>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Empowering financial teams with intelligent automation and conversational interfaces.
+
+            <div>
+              <h4 className="font-heading font-bold text-foreground mb-4" data-testid="text-footer-platform">
+                Platform
+              </h4>
+              <ul className="space-y-2 text-sm text-foreground/70">
+                <li>
+                  <a href="#" className="hover:text-foreground transition-colors" data-testid="link-footer-integration">
+                    Integration
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-foreground transition-colors" data-testid="link-footer-security">
+                    Security
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-foreground transition-colors" data-testid="link-footer-pricing">
+                    Pricing
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-foreground transition-colors" data-testid="link-footer-api-docs">
+                    API Documentation
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-heading font-bold text-foreground mb-4" data-testid="text-footer-company">
+                Company
+              </h4>
+              <ul className="space-y-2 text-sm text-foreground/70">
+                <li>
+                  <a href="#" className="hover:text-foreground transition-colors" data-testid="link-footer-about">
+                    About Us
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-foreground transition-colors" data-testid="link-footer-careers">
+                    Careers
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-foreground transition-colors" data-testid="link-footer-blog">
+                    Blog
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-foreground transition-colors" data-testid="link-footer-contact">
+                    Contact
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-heading font-bold text-foreground mb-4" data-testid="text-footer-legal">
+                Legal
+              </h4>
+              <ul className="space-y-2 text-sm text-foreground/70">
+                <li>
+                  <a href="#" className="hover:text-foreground transition-colors" data-testid="link-footer-privacy">
+                    Privacy Policy
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-foreground transition-colors" data-testid="link-footer-terms">
+                    Terms of Service
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="pt-6 border-t ink-border flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-foreground/60">
+            <p data-testid="text-footer-copyright">
+              &copy; {new Date().getFullYear()} Finance Lab Technologies Inc. All rights reserved.
             </p>
-          </div>
-          
-          <div>
-            <h4 className="font-heading font-semibold text-white mb-4">Platform</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="#" className="hover:text-primary transition-colors">Integration</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Security</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Pricing</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">API Documentation</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-heading font-semibold text-white mb-4">Company</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="#" className="hover:text-primary transition-colors">About Us</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Careers</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Blog</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Contact</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-heading font-semibold text-white mb-4">Legal</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="#" className="hover:text-primary transition-colors">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Terms of Service</a></li>
-            </ul>
-          </div>
-        </div>
-        
-        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Finance Lab Technologies Inc. All rights reserved.</p>
-          <div className="flex gap-4">
-            <span>New York</span>
-            <span>London</span>
-            <span>Singapore</span>
+            <div className="flex gap-4" data-testid="text-footer-locations">
+              <span>New York</span>
+              <span>London</span>
+              <span>Singapore</span>
+            </div>
           </div>
         </div>
       </div>
