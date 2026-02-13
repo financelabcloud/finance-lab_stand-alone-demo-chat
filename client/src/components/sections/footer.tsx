@@ -133,11 +133,6 @@ export function Footer() {
             <p data-testid="text-footer-copyright">
               &copy; {new Date().getFullYear()} Finance Lab Technologies Inc. All rights reserved.
             </p>
-            <div className="flex gap-4" data-testid="text-footer-locations">
-              <span>New York</span>
-              <span>London</span>
-              <span>Singapore</span>
-            </div>
           </div>
         </div>
       </div>
