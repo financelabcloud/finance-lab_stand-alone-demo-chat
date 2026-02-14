@@ -49,8 +49,8 @@ export function Features() {
               Core Capabilities
             </span>
             <h2 className="text-4xl font-heading font-bold text-foreground mb-5" data-testid="text-features-title">
-              Engineered for the <br />
-              <span className="text-foreground/45">institutional workflow.</span>
+              Financial Models with <br />
+              <span className="text-foreground/45">Natural Language.</span>
             </h2>
             <p className="text-foreground/70 text-lg leading-relaxed" data-testid="text-features-subtitle">
               Finance Lab isn't just a chatbot. It's an intelligent layer on top of your existing financial
