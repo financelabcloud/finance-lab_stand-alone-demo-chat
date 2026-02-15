@@ -42,12 +42,6 @@ export function Features() {
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-end mb-14 gap-8">
           <div className="max-w-2xl">
-            <span
-              className="text-foreground/70 font-bold tracking-[0.22em] text-xs uppercase mb-4 block"
-              data-testid="text-core-capabilities"
-            >
-              Core Capabilities
-            </span>
             <h2 className="text-4xl font-heading font-bold text-foreground mb-5" data-testid="text-features-title">
               Financial Models with <br />
               <span className="text-foreground/45">Natural Language.</span>
