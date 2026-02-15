@@ -31,20 +31,19 @@ export function Hero() {
                 className="text-5xl md:text-6xl font-heading font-bold tracking-tight text-foreground mb-6 leading-[1.05]"
                 data-testid="text-hero-title"
               >
-                Chat with your{" "}
+                Turn your{" "}
                 <span className="relative inline-block">
                   <span className="relative z-10">financial models</span>
                   <span className="absolute -inset-x-2 -bottom-1 h-3 bg-[hsl(44_88%_88%)] -z-0 rounded-full" />
-                </span>
-                .
+                </span>{" "}
+                into conversations.
               </h1>
 
               <p
                 className="text-lg md:text-xl text-foreground/70 mb-9 leading-relaxed max-w-xl text-balance"
                 data-testid="text-hero-subtitle"
               >
-                Replace manual inputs with natural language. Finance Lab provides an audit-ready, secure conversational
-                layer for your institutional financial models.
+                Stop drowning in spreadsheets. Start asking questions.
               </p>
 
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
