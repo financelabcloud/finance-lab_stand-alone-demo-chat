@@ -25,7 +25,7 @@ export function Navbar() {
             className="rounded-full px-6 h-11 bg-[hsl(44_78%_84%)] text-primary hover:bg-[hsl(44_78%_84%/0.9)] border ink-border shadow-sm"
             data-testid="button-login"
           >
-            Sign Up / Login
+            Sign-Up / Log-In
           </Button>
         </div>
       </div>
