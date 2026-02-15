@@ -51,14 +51,6 @@ export function Features() {
               infrastructure, designed to eliminate manual data entry error and accelerate decision velocity.
             </p>
           </div>
-          <a
-            href="#"
-            className="text-foreground font-medium underline decoration-[hsl(var(--border))] underline-offset-4 hover:decoration-foreground/40 transition-colors flex items-center gap-2 group"
-            data-testid="link-documentation"
-          >
-            Explore Full Documentation
-            <span className="group-hover:translate-x-1 transition-transform">→</span>
-          </a>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
