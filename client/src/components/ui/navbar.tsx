@@ -21,18 +21,11 @@ export function Navbar() {
 
 
         <div className="flex items-center gap-3 sm:gap-4">
-          <Link
-            href="/login"
-            className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors hidden sm:block"
-            data-testid="link-login"
-          >
-            Client Portal
-          </Link>
           <Button
             className="rounded-full px-6 h-11 bg-[hsl(44_78%_84%)] text-primary hover:bg-[hsl(44_78%_84%/0.9)] border ink-border shadow-sm"
-            data-testid="button-demo"
+            data-testid="button-login"
           >
-            Request Access
+            Sign Up / Login
           </Button>
         </div>
       </div>
