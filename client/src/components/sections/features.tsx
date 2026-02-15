@@ -43,12 +43,11 @@ export function Features() {
         <div className="flex flex-col md:flex-row justify-between items-end mb-14 gap-8">
           <div className="max-w-2xl">
             <h2 className="text-4xl font-heading font-bold text-foreground mb-5" data-testid="text-features-title">
-              Financial Models with <br />
-              <span className="text-foreground/45">Natural Language.</span>
+              Your models are finally <br />
+              <span className="text-foreground/45">ready to talk.</span>
             </h2>
             <p className="text-foreground/70 text-lg leading-relaxed" data-testid="text-features-subtitle">
-              Finance Lab isn't just a chatbot. It's an intelligent layer on top of your existing financial
-              infrastructure, designed to eliminate manual data entry error and accelerate decision velocity.
+              It’s not just a chatbot—it’s an analyst that never sleeps. Finance Lab layers intelligence over your infrastructure, eliminating errors and accelerating every decision.
             </p>
           </div>
         </div>
