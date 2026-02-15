@@ -2,6 +2,7 @@ import { Navbar } from "@/components/ui/navbar";
 import { Hero } from "@/components/sections/hero";
 import { Features } from "@/components/sections/features";
 import { UseCases } from "@/components/sections/use-cases";
+import { CTA } from "@/components/sections/cta";
 import { Footer } from "@/components/sections/footer";
 
 export default function Home() {
@@ -12,6 +13,7 @@ export default function Home() {
         <Hero />
         <UseCases />
         <Features />
+        <CTA />
       </main>
       <Footer />
     </div>
