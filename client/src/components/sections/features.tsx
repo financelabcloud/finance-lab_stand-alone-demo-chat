@@ -7,7 +7,7 @@ const features = [
   {
     icon: <MessageSquare className={iconClass} />,
     title: "Natural Language Modeling",
-    description: 'Stop wrestling with cell references. Just tell the AI "Update the Hold Period to 5 years" or "Set EBITDA Growth to 3%" and watch the model update instantly.'
+    description: 'Bypass the cells. Command your model in plain English—"Update Hold Period to 5 years"—and watch the logic ripple through instantly.'
   },
   {
     icon: <FileSpreadsheet className={iconClass} />,
