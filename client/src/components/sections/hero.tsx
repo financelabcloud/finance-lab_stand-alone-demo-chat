@@ -53,7 +53,7 @@ export function Hero() {
                   className="h-12 px-7 text-base rounded-full paper ink-border border bg-[hsl(44_78%_84%)] text-primary hover:bg-[hsl(44_78%_84%/0.92)]"
                   data-testid="button-request-demo"
                 >
-                  Request Platform Demo
+                  View Demo
                 </Button>
               </div>
 
