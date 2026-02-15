@@ -26,9 +26,9 @@ export function Navbar() {
           </Link>
           <Button
             className="rounded-full px-6 h-11 bg-[hsl(44_78%_84%)] text-primary hover:bg-[hsl(44_78%_84%/0.9)] border ink-border shadow-sm"
-            data-testid="button-login"
+            data-testid="button-book-consultation-nav"
           >
-            Get Started
+            Book Consultation
           </Button>
         </div>
       </div>

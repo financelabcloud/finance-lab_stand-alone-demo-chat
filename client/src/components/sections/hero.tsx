@@ -54,6 +54,14 @@ export function Hero() {
                 >
                   View Demo
                 </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="h-12 px-7 text-base rounded-full border-2 hover:bg-secondary/50"
+                  data-testid="button-book-consultation"
+                >
+                  Book Consultation
+                </Button>
               </div>
 
             </motion.div>
