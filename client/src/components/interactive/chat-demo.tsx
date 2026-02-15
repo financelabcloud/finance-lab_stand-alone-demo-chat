@@ -1,10 +1,8 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, Terminal, User, TrendingUp, AlertCircle, CheckCircle2, ChevronRight, BarChart3, Activity, MoreHorizontal, Phone, Video } from "lucide-react";
-import { FaSlack, FaMicrosoft, FaWhatsapp, FaTelegramPlane } from "react-icons/fa";
+import { Send, TrendingUp, AlertCircle, CheckCircle2, ChevronRight, BarChart3, Activity, MoreHorizontal, Bot, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
 interface Message {
@@ -22,10 +20,8 @@ const MOCK_DATA = {
   ebitda: "3,200,000"
 };
 
-type Channel = 'slack' | 'teams' | 'whatsapp';
-
 export function ChatDemo() {
-  const [activeChannel, setActiveChannel] = useState<Channel>('slack');
+  // Removed activeChannel state as this is now a standalone platform demo
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "1",
@@ -46,7 +42,7 @@ export function ChatDemo() {
 
   useEffect(() => {
     scrollToBottom();
-  }, [messages, isTyping, activeChannel]);
+  }, [messages, isTyping]);
 
   const handleSendMessage = (content: string) => {
     if (!content.trim()) return;
@@ -97,111 +93,53 @@ export function ChatDemo() {
     "Run downside scenario (-20% rev)"
   ];
 
-  const getChannelStyles = () => {
-    switch (activeChannel) {
-      case 'slack':
-        return {
-          headerBg: "bg-[#350d36]",
-          headerText: "text-white",
-          sidebar: "bg-[#3F0E40]", 
-          accent: "bg-[#007a5a]",
-          messageUserBg: "bg-white border-gray-200",
-          messageBotBg: "bg-gray-50 border-gray-100",
-          font: "font-sans"
-        };
-      case 'teams':
-        return {
-          headerBg: "bg-[#464775]", // Teams purple
-          headerText: "text-white",
-          sidebar: "bg-[#f0f0f0]",
-          accent: "bg-[#6264A7]",
-          messageUserBg: "bg-[#E8EBFA] border-transparent",
-          messageBotBg: "bg-white border-gray-200",
-          font: "font-sans"
-        };
-      case 'whatsapp':
-        return {
-          headerBg: "bg-[#008069]", // WhatsApp Green
-          headerText: "text-white",
-          sidebar: "bg-[#ffffff]",
-          accent: "bg-[#25D366]",
-          messageUserBg: "bg-[#d9fdd3] border-transparent shadow-sm",
-          messageBotBg: "bg-white border-gray-100 shadow-sm",
-          font: "font-sans"
-        };
-    }
+  // Proprietary 'Finance Lab' styling
+  const styles = {
+    headerBg: "bg-white border-b border-gray-100",
+    headerText: "text-gray-900",
+    messageUserBg: "bg-primary text-primary-foreground", // Dark/Ink user bubbles
+    messageBotBg: "bg-gray-100 text-gray-900",
   };
 
-  const styles = getChannelStyles();
-
   return (
-    <div className="grid lg:grid-cols-12 gap-0 h-[650px] w-full max-w-6xl mx-auto border border-gray-200 shadow-xl bg-white rounded-sm overflow-hidden font-sans">
+    <div className="grid lg:grid-cols-12 gap-0 h-[650px] w-full max-w-6xl mx-auto border border-gray-200 shadow-xl bg-white rounded-xl overflow-hidden font-sans">
       
       {/* Left: Chat / Command Interface */}
-      <div className="lg:col-span-7 flex flex-col h-full bg-[#f8f9fa] relative z-10 transition-colors duration-300">
+      <div className="lg:col-span-7 flex flex-col h-full bg-[#fcfdfc] relative z-10 transition-colors duration-300">
         
-        {/* Channel Switcher Tabs */}
-        <div className="flex items-center gap-1 p-2 bg-gray-100/50 border-b border-gray-200">
-          <button 
-            onClick={() => setActiveChannel('slack')}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded text-xs font-medium transition-all ${activeChannel === 'slack' ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500 hover:text-gray-900'}`}
-          >
-            <FaSlack size={14} className={activeChannel === 'slack' ? 'text-[#E01E5A]' : ''} />
-            Slack
-          </button>
-          <button 
-            onClick={() => setActiveChannel('teams')}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded text-xs font-medium transition-all ${activeChannel === 'teams' ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500 hover:text-gray-900'}`}
-          >
-            <FaMicrosoft size={14} className={activeChannel === 'teams' ? 'text-[#6264A7]' : ''} />
-            Teams
-          </button>
-           <button 
-            onClick={() => setActiveChannel('whatsapp')}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded text-xs font-medium transition-all ${activeChannel === 'whatsapp' ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500 hover:text-gray-900'}`}
-          >
-            <FaWhatsapp size={14} className={activeChannel === 'whatsapp' ? 'text-[#25D366]' : ''} />
-            WhatsApp
-          </button>
-        </div>
-
-        {/* App Header */}
-        <div className={`px-4 py-3 flex items-center justify-between shadow-sm transition-colors duration-300 ${styles.headerBg} ${styles.headerText}`}>
+        {/* App Header - Native Finance Lab Look */}
+        <div className={`px-6 py-4 flex items-center justify-between shadow-sm z-20 ${styles.headerBg} ${styles.headerText}`}>
           <div className="flex items-center gap-3">
              <div className="relative">
-               <div className="w-9 h-9 rounded-md bg-white/10 flex items-center justify-center text-white font-bold border border-white/20">
+               <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-primary-foreground font-heading font-bold shadow-md">
                  FL
                </div>
-               <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-green-400 border-2 border-transparent"></span>
+               <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white"></span>
              </div>
             <div>
-              <span className="text-sm font-bold block leading-tight">Finance Lab</span>
-              <span className="text-[11px] opacity-80 flex items-center gap-1">
-                 {activeChannel === 'slack' && <span className="opacity-70">APP</span>}
-                 {activeChannel === 'teams' && <span className="opacity-70">Bot</span>}
-                 {activeChannel === 'whatsapp' && <span className="opacity-70">Business Account</span>}
-                 • Active now
+              <span className="text-sm font-bold block leading-tight text-primary">Finance Lab AI</span>
+              <span className="text-[11px] text-muted-foreground flex items-center gap-1">
+                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                 System Online • v4.2.0
               </span>
             </div>
           </div>
-          <div className="flex items-center gap-3 opacity-80">
-            <Phone size={16} />
-            <Video size={16} />
-            <MoreHorizontal size={16} />
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground">
+              <Activity size={18} />
+            </Button>
+            <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground">
+              <MoreHorizontal size={18} />
+            </Button>
           </div>
         </div>
 
         {/* Chat Area */}
-        <div className={`flex-1 overflow-y-auto p-4 space-y-4 ${activeChannel === 'whatsapp' ? 'bg-[#efeae2] bg-opacity-50' : 'bg-white'}`}>
-          {/* WhatsApp Background Pattern */}
-          {activeChannel === 'whatsapp' && (
-             <div className="absolute inset-0 opacity-[0.06] pointer-events-none z-0" style={{ backgroundImage: "url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png')" }}></div>
-          )}
-
-          <div className="relative z-10 space-y-4">
-            <div className="flex justify-center my-4">
-              <span className="text-[10px] bg-gray-100 text-gray-500 px-2 py-1 rounded-full border border-gray-200">
-                Today, {new Date().toLocaleDateString()}
+        <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-[#fcfdfc]">
+          <div className="relative z-10 space-y-6">
+            <div className="flex justify-center my-2">
+              <span className="text-[10px] bg-gray-100 text-gray-500 px-3 py-1 rounded-full border border-gray-200 font-medium">
+                Session Started • Today, {new Date().toLocaleDateString()}
               </span>
             </div>
 
@@ -211,60 +149,53 @@ export function ChatDemo() {
                 initial={{ opacity: 0, y: 10, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 key={msg.id}
-                className={`flex gap-3 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
+                className={`flex gap-4 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
               >
-                {msg.role === "assistant" && activeChannel !== 'whatsapp' && (
-                   <div className="w-8 h-8 rounded bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center text-white text-xs font-bold shrink-0 mt-0.5">
-                     FL
+                {msg.role === "assistant" && (
+                   <div className="w-8 h-8 rounded-lg bg-white border border-gray-200 shadow-sm flex items-center justify-center text-primary shrink-0 mt-0.5">
+                     <Bot size={16} />
                    </div>
                 )}
                 
                 <div className={`max-w-[85%] ${msg.role === "user" ? "items-end" : "items-start"}`}>
-                   {activeChannel !== 'whatsapp' && msg.role === 'assistant' && (
-                     <span className="text-[11px] font-bold text-gray-900 mb-1 block">Finance Lab <span className="text-gray-400 font-normal ml-1">10:42 AM</span></span>
+                   {msg.role === 'assistant' && (
+                     <span className="text-[11px] font-semibold text-gray-700 mb-1.5 block ml-1">Finance Lab AI</span>
                    )}
                    
-                  <div className={`rounded-lg px-4 py-2.5 text-sm leading-relaxed relative group shadow-sm ${
+                  <div className={`rounded-2xl px-5 py-3 text-sm leading-relaxed relative shadow-sm ${
                     msg.role === "user" 
-                      ? styles.messageUserBg + " rounded-tr-none"
-                      : styles.messageBotBg + " rounded-tl-none"
+                      ? styles.messageUserBg + " rounded-tr-sm"
+                      : styles.messageBotBg + " rounded-tl-sm"
                   }`}>
                     {msg.content.split('\n').map((line, i) => (
                       <p key={i} className={i > 0 ? "mt-1" : ""}>{line}</p>
                     ))}
                     
                     {msg.type === "audit" && (
-                      <div className="mt-3 pt-2 border-t border-gray-200/50 flex flex-col gap-2">
-                         <div className="flex items-center gap-2 text-amber-700 text-xs font-medium bg-amber-50 p-2 rounded border border-amber-100">
-                           <AlertCircle size={12} />
-                           <span>Circular Reference: Debt_Schedule</span>
+                      <div className="mt-3 pt-3 border-t border-gray-200/50 flex flex-col gap-2">
+                         <div className="flex items-center gap-2 text-amber-700 text-xs font-medium bg-amber-50 p-2.5 rounded-lg border border-amber-100/50">
+                           <AlertCircle size={14} />
+                           <span>Circular Reference detected in Debt_Schedule</span>
                          </div>
-                         <div className="flex items-center gap-2 text-red-700 text-xs font-medium bg-red-50 p-2 rounded border border-red-100">
-                           <AlertCircle size={12} />
-                           <span>Hardcoded Value: Cell C15</span>
+                         <div className="flex items-center gap-2 text-red-700 text-xs font-medium bg-red-50 p-2.5 rounded-lg border border-red-100/50">
+                           <AlertCircle size={14} />
+                           <span>Hardcoded Value found in Cell C15</span>
                          </div>
                       </div>
                     )}
 
                     {msg.type === "update" && (
-                      <div className="mt-3 flex items-center gap-2 text-emerald-700 text-xs font-medium bg-emerald-50 p-2 rounded border border-emerald-100">
-                         <CheckCircle2 size={12} />
+                      <div className="mt-3 flex items-center gap-2 text-emerald-700 text-xs font-medium bg-emerald-50 p-2.5 rounded-lg border border-emerald-100/50">
+                         <CheckCircle2 size={14} />
                          <span>Model Updated Successfully</span>
                       </div>
-                    )}
-
-                    {activeChannel === 'whatsapp' && (
-                      <span className="text-[9px] text-gray-400 flex justify-end mt-1 gap-1 items-center">
-                        {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                        {msg.role === 'user' && <CheckCircle2 size={10} className="text-blue-500" />}
-                      </span>
                     )}
                   </div>
                 </div>
                 
-                {msg.role === "user" && activeChannel !== 'whatsapp' && (
-                   <div className="w-8 h-8 rounded bg-gray-200 flex items-center justify-center text-gray-600 text-xs font-bold shrink-0 mt-0.5">
-                     You
+                {msg.role === "user" && (
+                   <div className="w-8 h-8 rounded-lg bg-gray-100 border border-gray-200 flex items-center justify-center text-gray-500 shrink-0 mt-0.5">
+                     <User size={16} />
                    </div>
                 )}
               </motion.div>
@@ -275,14 +206,12 @@ export function ChatDemo() {
               <motion.div 
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="flex gap-3 items-end"
+                className="flex gap-4 items-end"
               >
-                {activeChannel !== 'whatsapp' && (
-                   <div className="w-8 h-8 rounded bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center text-white text-xs font-bold shrink-0">
-                     FL
-                   </div>
-                )}
-                <div className={`${styles.messageBotBg} px-4 py-3 rounded-2xl rounded-tl-none shadow-sm flex gap-1 items-center`}>
+                <div className="w-8 h-8 rounded-lg bg-white border border-gray-200 shadow-sm flex items-center justify-center text-primary shrink-0">
+                   <Bot size={16} />
+                </div>
+                <div className={`${styles.messageBotBg} px-4 py-3 rounded-2xl rounded-tl-sm shadow-sm flex gap-1 items-center`}>
                   <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-pulse" />
                   <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-pulse delay-100" />
                   <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-pulse delay-200" />
@@ -315,30 +244,30 @@ export function ChatDemo() {
                <Input
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                placeholder={`Message Finance Lab on ${activeChannel === 'slack' ? 'Slack' : activeChannel === 'teams' ? 'Teams' : 'WhatsApp'}...`}
-                className={`bg-gray-50 border-gray-200 text-gray-900 placeholder:text-gray-400 focus-visible:ring-1 focus-visible:ring-gray-300 focus-visible:border-gray-300 shadow-sm h-11 rounded-xl pr-10`}
+                placeholder="Ask Finance Lab to audit, forecast, or update..."
+                className="bg-gray-50 border-gray-200 text-gray-900 placeholder:text-gray-400 focus-visible:ring-1 focus-visible:ring-primary/20 focus-visible:border-primary/50 shadow-sm h-12 rounded-xl pr-10"
               />
             </div>
             <Button 
               type="submit" 
               size="icon" 
-              className={`h-11 w-11 ${activeChannel === 'slack' ? 'bg-[#007a5a]' : activeChannel === 'teams' ? 'bg-[#6264A7]' : 'bg-[#25D366]'} text-white hover:opacity-90 rounded-xl shrink-0 transition-colors`}
+              className="h-12 w-12 bg-primary text-primary-foreground hover:opacity-90 rounded-xl shrink-0 transition-all shadow-md"
               disabled={!inputValue.trim() || isTyping}
             >
-              <Send size={18} />
+              <Send size={20} />
             </Button>
           </form>
         </div>
       </div>
 
       {/* Right: Live Model Data Visualization (Unchanged logic, minor styling tweaks if needed) */}
-      <div className="lg:col-span-5 bg-gray-50 border-l border-gray-200 flex flex-col relative overflow-hidden">
+      <div className="lg:col-span-5 bg-gray-50/50 border-l border-gray-200 flex flex-col relative overflow-hidden">
         {/* Decorative Grid Background */}
         <div className="absolute inset-0 z-0 opacity-[0.03]" 
           style={{ backgroundImage: "linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)", backgroundSize: "20px 20px" }}
         />
 
-        <div className="p-6 border-b border-gray-200 bg-white/50 backdrop-blur-sm z-10 flex items-center justify-between">
+        <div className="p-6 border-b border-gray-200 bg-white/50 backdrop-blur-sm z-10 flex items-center justify-between h-[73px]">
           <h3 className="font-heading font-semibold text-gray-900 flex items-center gap-2">
             <Activity size={16} className="text-primary" />
             Live Model State
@@ -349,14 +278,14 @@ export function ChatDemo() {
           </div>
         </div>
 
-        <div className="p-6 space-y-6 relative z-10">
+        <div className="p-6 space-y-6 relative z-10 overflow-y-auto">
           <div className="space-y-4">
             <div className="flex items-center justify-between text-xs text-gray-500 uppercase tracking-wider font-semibold mb-2">
               <span>Operating Assumptions</span>
               <span>2024E</span>
             </div>
             
-            <div className="bg-white border border-gray-200 rounded-sm p-4 shadow-sm flex items-center justify-between group hover:border-primary/30 transition-colors">
+            <div className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm flex items-center justify-between group hover:border-primary/30 transition-colors">
               <div>
                 <span className="text-sm font-medium text-gray-600">Total Revenue</span>
                 <div className="flex items-center gap-1 mt-1">
@@ -367,7 +296,7 @@ export function ChatDemo() {
               <span className="text-xl font-mono font-medium text-gray-900 tracking-tight">${modelData.revenue}</span>
             </div>
 
-            <div className="bg-white border border-gray-200 rounded-sm p-4 shadow-sm flex items-center justify-between group hover:border-primary/30 transition-colors">
+            <div className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm flex items-center justify-between group hover:border-primary/30 transition-colors">
               <div>
                 <span className="text-sm font-medium text-gray-600">Revenue Growth</span>
                 <div className="flex items-center gap-1 mt-1">
@@ -378,7 +307,7 @@ export function ChatDemo() {
               <span className="text-xl font-mono font-medium text-gray-900 tracking-tight">{modelData.growth}</span>
             </div>
 
-            <div className="bg-white border-2 border-primary/10 rounded-sm p-4 shadow-sm flex items-center justify-between relative overflow-hidden transition-all duration-500">
+            <div className="bg-white border-2 border-primary/10 rounded-lg p-4 shadow-sm flex items-center justify-between relative overflow-hidden transition-all duration-500">
                <motion.div 
                  key={modelData.interest}
                  initial={{ opacity: 0 }}
@@ -395,7 +324,7 @@ export function ChatDemo() {
               <span className="text-xl font-mono font-bold text-primary tracking-tight">{modelData.interest}</span>
             </div>
 
-            <div className="bg-white border border-gray-200 rounded-sm p-4 shadow-sm flex items-center justify-between group hover:border-primary/30 transition-colors">
+            <div className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm flex items-center justify-between group hover:border-primary/30 transition-colors">
               <div>
                 <span className="text-sm font-medium text-gray-600">Projected EBITDA</span>
                 <div className="flex items-center gap-1 mt-1">
@@ -410,12 +339,12 @@ export function ChatDemo() {
 
           <div>
             <h4 className="text-xs font-semibold text-gray-900 uppercase tracking-wider mb-3">Sensitivity Output</h4>
-            <div className="bg-white border border-gray-200 rounded-sm p-3">
+            <div className="bg-white border border-gray-200 rounded-lg p-4">
               <div className="flex justify-between items-end mb-2">
                  <span className="text-xs text-gray-500">EBITDA Impact</span>
                  <span className="text-xs font-mono font-medium text-red-600">- $140,000</span>
               </div>
-              <div className="h-1.5 w-full bg-gray-100 rounded-full overflow-hidden">
+              <div className="h-2 w-full bg-gray-100 rounded-full overflow-hidden">
                 <div className="h-full bg-primary w-[92%]" />
               </div>
             </div>
