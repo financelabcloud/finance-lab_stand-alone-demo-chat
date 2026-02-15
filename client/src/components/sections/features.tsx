@@ -1,4 +1,4 @@
-import { Zap, MessageSquare, Lock, Database, FileSpreadsheet, GitBranch } from "lucide-react";
+import { Zap, MessageSquare, ShieldCheck, FileSpreadsheet, CheckCircle, ScrollText } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
 const iconClass = "w-5 h-5 text-primary";
@@ -6,33 +6,33 @@ const iconClass = "w-5 h-5 text-primary";
 const features = [
   {
     icon: <MessageSquare className={iconClass} />,
-    title: "Semantic Interface",
-    description: "Navigate complex tab structures using natural language commands. Designed for analysts, not chatbots."
-  },
-  {
-    icon: <GitBranch className={iconClass} />,
-    title: "Scenario Branching",
-    description: "Instantly spin up parallel scenario versions without corrupting your base case model file."
-  },
-  {
-    icon: <Database className={iconClass} />,
-    title: "Live Data Feeds",
-    description: "Inject real-time market data directly into model assumptions cells via secure API connectors."
-  },
-  {
-    icon: <Lock className={iconClass} />,
-    title: "Bank-Grade Security",
-    description: "SOC 2 Type II compliant. End-to-end encryption for proprietary models. On-premise deployment available."
+    title: "Natural Language Modeling",
+    description: 'Stop wrestling with cell references. Just tell the AI "Update the Hold Period to 5 years" or "Set EBITDA Growth to 3%" and watch the model update instantly.'
   },
   {
     icon: <FileSpreadsheet className={iconClass} />,
-    title: "Native Excel Sync",
-    description: "Bi-directional synchronization. Changes in the chat reflect instantly in your .xlsx file, and vice versa."
+    title: "Transparent Calculation Engine",
+    description: "We don't hide logic in a black box. Your financial model lives in a real Google Sheet. You can audit formulas, check references, and verify every calculation."
   },
   {
     icon: <Zap className={iconClass} />,
-    title: "Instant Sensitivity",
-    description: "Run multi-variable sensitivity tables in seconds. Visualize impact on IRR and MOIC immediately."
+    title: "Instant Scenario Analysis",
+    description: "Run sensitivity analysis in seconds. Change variables on the fly and immediately retrieve complex outputs like IRR, NPV, and Equity Multiples without waiting."
+  },
+  {
+    icon: <ShieldCheck className={iconClass} />,
+    title: "Private User Sandboxes",
+    description: "Every session creates a unique copy of the master template. Your data is isolated, secure, and saved directly to your private Google Drive folder."
+  },
+  {
+    icon: <CheckCircle className={iconClass} />,
+    title: "Smart Error Handling",
+    description: 'The AI validates inputs before they touch your model. It understands financial context, ensuring that "10M" is read as 10,000,000 and percentages are formatted correctly.'
+  },
+  {
+    icon: <ScrollText className={iconClass} />,
+    title: "Full Audit Trail",
+    description: "Keep track of every assumption change. Review the chat history to see exactly when and why an input was modified during your analysis."
   }
 ];
 
