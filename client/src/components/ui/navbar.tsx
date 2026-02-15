@@ -21,6 +21,9 @@ export function Navbar() {
 
 
         <div className="flex items-center gap-3 sm:gap-4">
+          <Link href="/demo" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors hidden sm:block">
+            Live Demo
+          </Link>
           <Link href="/login" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors hidden sm:block">
             Log In
           </Link>

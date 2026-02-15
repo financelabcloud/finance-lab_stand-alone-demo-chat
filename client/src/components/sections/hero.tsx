@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ChatDemo } from "@/components/interactive/chat-demo";
 import inspo from "@assets/inspiration_1771014183595.jpg";
@@ -47,13 +48,15 @@ export function Hero() {
               </p>
 
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
-                <Button
-                  size="lg"
-                  className="h-12 px-7 text-base rounded-full paper ink-border border bg-[hsl(44_78%_84%)] text-primary hover:bg-[hsl(44_78%_84%/0.92)]"
-                  data-testid="button-request-demo"
-                >
-                  View Demo
-                </Button>
+                <Link href="/demo">
+                  <Button
+                    size="lg"
+                    className="h-12 px-7 text-base rounded-full paper ink-border border bg-[hsl(44_78%_84%)] text-primary hover:bg-[hsl(44_78%_84%/0.92)] cursor-pointer"
+                    data-testid="button-request-demo"
+                  >
+                    View Demo
+                  </Button>
+                </Link>
               </div>
 
             </motion.div>
