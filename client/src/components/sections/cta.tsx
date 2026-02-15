@@ -5,7 +5,7 @@ export function CTA() {
   return (
     <section className="py-24 relative overflow-hidden">
       <div className="container mx-auto px-6">
-        <div className="bg-primary text-primary-foreground rounded-[32px] p-8 md:p-16 relative overflow-hidden paper ink-border border-2">
+        <div className="bg-primary text-primary-foreground rounded-[32px] p-8 md:p-16 relative overflow-hidden ink-border border-2 shadow-2xl">
             
           {/* Background Pattern */}
           <div className="absolute inset-0 opacity-10">
