@@ -14,14 +14,14 @@ export function CTA() {
 
           <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-12">
             <div className="max-w-2xl">
-              <h2 className="text-3xl md:text-5xl font-heading font-bold mb-6" data-testid="text-cta-title">
+              <h2 className="text-3xl md:text-5xl font-heading font-bold mb-6 text-primary-foreground" data-testid="text-cta-title">
                 Ready to get started?
               </h2>
               <p className="text-primary-foreground/80 text-lg md:text-xl leading-relaxed max-w-xl mb-8" data-testid="text-cta-subtitle">
                 Join the forward-thinking investment firms already using Finance Lab to accelerate their decision-making. No complex integration required—we work directly with your existing Excel files.
               </p>
               
-              <div className="flex flex-col sm:flex-row gap-6 text-sm font-medium text-primary-foreground/70">
+              <div className="flex flex-col sm:flex-row gap-6 text-sm font-medium text-primary-foreground">
                 <div className="flex items-center gap-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-secondary" />
                   Bank-grade security
