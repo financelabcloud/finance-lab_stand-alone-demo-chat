@@ -19,17 +19,6 @@ export function Navbar() {
           </div>
         </Link>
 
-        <div className="hidden md:flex items-center gap-10">
-          <a href="#services" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors" data-testid="link-services">
-            Capabilities
-          </a>
-          <a href="#platform" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors" data-testid="link-platform">
-            Platform
-          </a>
-          <a href="#security" className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors" data-testid="link-security">
-            Enterprise
-          </a>
-        </div>
 
         <div className="flex items-center gap-3 sm:gap-4">
           <Link
