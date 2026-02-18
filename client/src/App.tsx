@@ -10,8 +10,7 @@ import DemoPage from "@/pages/demo";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/demo" component={DemoPage} />
+      <Route path="/" component={DemoPage} />
       <Route component={NotFound} />
     </Switch>
   );
